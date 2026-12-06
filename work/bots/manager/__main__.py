@@ -1,7 +1,7 @@
 """Bot manager command line. Run from work/bots:
 
-  python -m manager                       fill Clayton's hosted room to 16 (15 bots)
-  python -m manager --fill-to 8           4v4 with him
+  python -m manager                       fill a hosted room to 16 (15 bots)
+  python -m manager --fill-to 8           4v4 with the host
   python -m manager --bots 5              exactly five bots
   python -m manager --seals 3 --mercs 4   exact sides
   python -m manager --team-size 4         at most 4 per side (humans counted)
