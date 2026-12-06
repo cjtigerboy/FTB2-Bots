@@ -1,0 +1,510 @@
+{
+ "game": "SOCOM U.S. Navy SEALs Fireteam Bravo 2 (UCUS-98645)",
+ "source": "SOCOMPSP.PRX (Ghidra addresses, image base 0x08804000) with values from AUX_ZRDR.ZDB dynamics.rdr and aisystem.rdr",
+ "units": "distances in game units, 10 per metre; times in seconds",
+ "damage": {
+  "bullet": "weapon damage_scale x ammo impact (weapons.json bullet_damage_mp)",
+  "falloff": "full damage up to effective_range, then damage x (max^2 - d^2) / (max^2 - eff^2), zero beyond max_range (FUN_08b0a4a8); attachments multiply both ranges",
+  "health_points_per_damage": 14.0,
+  "armor_rule": "health lost = max(0, damage x 14 - armor x 0.99); armor then drops by what it absorbed (FUN_08b1070c)",
+  "hit_message": {
+   "weapon": "item id",
+   "damage_byte": "int(damage x 2)",
+   "byte6": "int(ammo hit_param x 20)",
+   "part_byte": "body part | flag << 4"
+  },
+  "campaign_only_multipliers": {
+   "easy": 0.35,
+   "normal": 0.55,
+   "hard": 0.85,
+   "expert": 1.5,
+   "while_breaching": 0.25
+  },
+  "health_points_mp": {
+   "head": 7,
+   "torso": 140,
+   "limb": 21,
+   "with_rule_variant": {
+    "head": 7,
+    "torso": 70,
+    "limb": 14
+   },
+   "overflow": "damage beyond a head or limb's health carries to the torso"
+  }
+ },
+ "body_parts": {
+  "0": "head (death when it reaches 0)",
+  "3": "torso / overall (death when it reaches 0; losing torso health also caps the other parts)",
+  "1, 2, 4, 5": "limbs, each with its own health; which limb is which is not confirmed"
+ },
+ "lock_on_hit_location": {
+  "function": "FUN_08a697ec(target, shooter): picks the bone a locked shot is aimed at",
+  "score": "(2 x min(1, distance / weapon lock_range) - 1) x range_value_mult + min(1, shooter_speed / speed_full) x shooter_movement_value_mult + min(1, target_speed / speed_full) x target_movement_value_mult + target_concealment x concealment_value_mult + shooter stance base value",
+  "pick": "score <= head_value_max: head; <= chest_value_max: chest; <= hips_value_max: hips; above: fallback bone",
+  "note": "posture index 0 uses the value named standing_shooter_base_value, index 1 the one named crouching (or the standing one while flag 0x400000 at soldier +0x324 is set), index 2 prone",
+  "mp": {
+   "head_value_max": 0.4,
+   "chest_value_max": 1.5,
+   "hips_value_max": 3.0,
+   "range_value_mult": 0.2,
+   "shooter_movement_value_mult": 1.5,
+   "target_movement_value_mult": 0.3,
+   "concealment_value_mult": 0.0,
+   "standing_shooter_base_value": 1.2,
+   "crouching_shooter_base_value": 0.5,
+   "prone_shooter_base_value": 0.2,
+   "speed_full": 6.0,
+   "target_switch_time": 0.2
+  },
+  "sp": {
+   "head_value_max": 0.32,
+   "chest_value_max": 1.6,
+   "hips_value_max": 2.0,
+   "range_value_mult": 0.5,
+   "shooter_movement_value_mult": 2.0,
+   "target_movement_value_mult": 0.5,
+   "concealment_value_mult": 0.2,
+   "standing_shooter_base_value": 0.8,
+   "crouching_shooter_base_value": 0.5,
+   "prone_shooter_base_value": 0.2,
+   "speed_full": 6.0,
+   "target_switch_time": 0.2
+  },
+  "mp_examples": {
+   "standing still (index 1, base 0.5)": "0.3 to 0.7: head inside a quarter of lock range, chest beyond",
+   "crouched (index 0, base 1.2)": "0.8 to 1.2 still: chest; hips when moving",
+   "prone (index 2, base 0.2)": "0.0 to 0.4 on a still target: head"
+  },
+  "posture_measured": "a standing soldier reads posture index 1 with the flag clear (network thread, four standing bodies), so the names are offset by one: standing still uses the 0.5 value, crouch (index 0) uses the 1.2 value. Indexes while moving, crouched and prone on a live host are not read yet",
+  "measured_hits": {
+   "standing_still": {
+    "head": 0.18,
+    "torso": 0.67,
+    "limbs": 0.15
+   },
+   "standing_moving": "torso only",
+   "crouched": "fewer heads and more limbs than standing",
+   "hips_credit": "a limb, weighted 25 / 30 / 29 / 16 percent for parts 1 / 2 / 4 / 5",
+   "source": "real hits measured by the network thread"
+  }
+ },
+ "weapon_spread": {
+  "per_stance": "weapons.json stances: cone starts at base_cone_angle, each shot adds shot_multiplier, capped at max_cone_angle, shrinks by cone_recovery_rate per second (degrees; names from the weapon source text, roles not traced in code)",
+  "accuracy_additions": {
+   "standing": -0.1,
+   "crouching": 0.0,
+   "prone": 0.1,
+   "max_movement": -0.25
+  },
+  "open_question": "blocks are picked by posture index and the names are offset by one: standing (index 1) uses the block named crouch, crouch (index 0) the block named stand; see weapons.json stance_blocks"
+ },
+ "campaign_ai_trigger": {
+  "function": "FUN_08aab1a8: after each burst the AI draws a pause and a hold time; time = min + random x spread",
+  "auto_or_burst_weapon_target_beyond_1.2x_effective_range": {
+   "fire_mode": "single",
+   "pause": [
+    0.15,
+    1.3
+   ],
+   "hold": [
+    0.15,
+    0.25
+   ]
+  },
+  "auto_or_burst_weapon_in_range": {
+   "fire_mode": "enemies with an automatic weapon: full auto half of the time, burst mode otherwise; SEAL teammates and burst-only weapons: burst mode",
+   "pause": [
+    0.5,
+    1.0
+   ],
+   "hold": [
+    0.5,
+    1.0
+   ]
+  },
+  "sniper_class": {
+   "pause": [
+    1.0,
+    3.0
+   ],
+   "hold": [
+    0.15,
+    0.5
+   ]
+  },
+  "shotgun_class": {
+   "pause": [
+    1.0,
+    3.0
+   ],
+   "hold": [
+    0.25,
+    0.5
+   ]
+  },
+  "pistol_class": {
+   "pause_spread": 1.15,
+   "hold": [
+    0.25,
+    0.5
+   ]
+  },
+  "other_single_shot (launchers)": {
+   "pause": [
+    8.0,
+    8.0
+   ],
+   "hold": [
+    0.1,
+    0.1
+   ]
+  }
+ },
+ "campaign_ai_under_fire": {
+  "level_added_when_hit": 2.5,
+  "level_added_by_near_miss": "2.0 x (1 - distance / range)",
+  "react_threshold": 1.5,
+  "courage_scale": 1.0,
+  "cover": {
+   "attack_travel_dist_max": 25.0,
+   "defend_travel_dist_max": 30.0,
+   "at_location_dist": 1.5,
+   "enemy_dist_max": 200.0,
+   "underfire_threshold": 10.0
+  }
+ },
+ "campaign_ai_aim_error": {
+  "ai_cone_angle_min_deg": 0.0,
+  "ai_cone_angle_max_deg": 24.0,
+  "seal_teammate_cone_angle_max_deg": 13.0,
+  "note": "full cone angles from dynamics.rdr; the loader halves them and stores radians. No reader of the stored values was found in the code, so they may be unused on PSP."
+ },
+ "death_and_hit_animation": {
+  "index": "body part x 24 + posture index x 8 + variant (part 0 head or 3 torso); posture index = value the receiver derives from the body state: state 1 -> 0, 2 -> 1, 3 -> 2; rows in anim-tables.json are keyed by posture index",
+  "who": "the victim's own game picks it and sends it in SealState field 36, the action record [state, arg, counter and flags, u16]",
+  "states": {
+   "11": "dead, arg = death index",
+   "25": "hit reaction, arg = reaction index",
+   "15": "thrown by a push, only when a push is pending; pushes come from explosions, melee and shotguns (item ids 81-90)",
+   "1": "crouch (from real player traffic)",
+   "2": "stand (from real player traffic; seen at every spawn and at full run speed)",
+   "3": "prone",
+   "13": "airborne, falling (ground physics, FUN_08aaf6a8); not reload",
+   "39": "bomb plant or defuse"
+  },
+  "valid_death_indexes": {
+   "head": {
+    "row0_state1": [
+     0,
+     3
+    ],
+    "row1_state2_standing_by_traffic": [
+     8,
+     10
+    ],
+    "row2_state3_prone": [
+     16,
+     18
+    ]
+   },
+   "torso": {
+    "row0_state1": [
+     72,
+     78
+    ],
+    "row1_state2_standing_by_traffic": [
+     80,
+     83
+    ],
+    "row2_state3_prone": [
+     88,
+     89
+    ]
+   }
+  },
+  "receiver_rules": "pending 15 blocks everything; pending 11 accepts 11 or 15; pending 25 accepts 25, 15 or 11; a repeated state is ignored unless 11, 18, 25 or 47",
+  "remote_kill": "head or torso health byte at zero kills the copy without an animation; the fall comes only from state 11",
+  "not_used": "shot direction and weapon do not change the choice",
+  "random": "seed = seed x 0x343FD + 0x269EC3; value = (seed >> 16) & 0x7FFF",
+  "third_byte": "bits 0-1 change counter, bit 2 reload, bit 3 reload variant (FUN_08a6f4d4), other bits flags; the state stays at the stance while reloading",
+  "confirmed_by_play": "standing deaths sent 80, 82, 9 and 8, a standing flinch 80, a crouched death 78: row 1 is standing, row 0 crouch"
+ },
+ "grenade_throw": {
+  "max_distance_stand": 700.0,
+  "max_distance_crouch": 600.0,
+  "time_to_max_distance": 2.5,
+  "min_percent_of_range": 0.5,
+  "auto_throw_time": 3.75
+ },
+ "objective_actions": {
+  "range": 15.0,
+  "elevation": 15.0,
+  "note": "plant bomb and control point use range 15 (1.5 m); see mp-actions.json"
+ },
+ "preset_chat": {
+  "taunts": [
+   "YOU COULDN'T HIT A BUS STUCK IN TRAFFIC.",
+   "I'LL MAKE THIS AS PAINFUL AS POSSIBLE.",
+   "YOU'RE GOING TO NEED A LOT MORE BACKUP."
+  ],
+  "team_messages": [
+   "CLEAR THE AREA.",
+   "COVER ME.",
+   "DEFUSE BOMB.",
+   "PROTECT THE HOSTAGE.",
+   "FIRE AT WILL.",
+   "I'VE GOT POINT.",
+   "HOLD YOUR FIRE."
+  ]
+ },
+ "kill_feed": {
+  "victim_fields": {
+   "killer_object_id": "field 10, u16 at +0x2E, 0xFFFF while alive",
+   "weapon_item_id": "field 31, u8 at +0x61, 0xFF while alive"
+  },
+  "line": "$1 fragged $2 with $3; suicide when killer is the victim; weapon 0x9C explosion, 0xFD fall, 0xFC run over",
+  "rules": "write weapon then killer at death; reset both on respawn; weapon name comes from the weapon list then the attachment list"
+ },
+ "network_fields": {
+  "look": "SealState field 35, 18 bytes at +0x34 (looks.json)",
+  "loadout": "SealState field 34, 12 bytes at +0x48 (tools/loadout.py)",
+  "action_record": "field 36, 5 bytes at +0x54",
+  "health_bytes": {
+   "+0x47": "head",
+   "+0x5B": "torso",
+   "+0x5C": "part 5",
+   "+0x5D": "part 4",
+   "+0x5E": "part 2",
+   "+0x5F": "part 1"
+  }
+ },
+ "campaign_ai_aim": {
+  "model": "a hit chance per shot, not a cone (FUN_089f5b4c): chance = clamp(difficulty accuracy factor x character accuracy, 0, 1)",
+  "modifiers": {
+   "shooter_moving": 0.7,
+   "target_prone": 0.5,
+   "seal_teammate_factor": 1.5
+  },
+  "character_accuracy": "0.4 to 0.9 per character type (characters.json, ai.accuracy)",
+  "reaction_time_s": "0.1 to 0.5 per character type (likely: time a target must be in view before it counts as acquired, FUN_08a89688)",
+  "sight": "sight_range x difficulty factor; view cone half-angle x 1.3",
+  "difficulty_table": {
+   "address": "0x08CC4028, six rows of nine floats, row picked by a mission valve (default 2)",
+   "columns": {
+    "0": "accuracy factor",
+    "3": "awareness scale factor",
+    "6": "sight range factor",
+    "others": "timing factors, not labelled"
+   },
+   "rows": [
+    [
+     0.75,
+     2.0,
+     1.0,
+     0.95,
+     0.5,
+     0.75,
+     0.95,
+     1.5,
+     0.0
+    ],
+    [
+     0.5,
+     2.0,
+     1.5,
+     0.95,
+     0.5,
+     0.75,
+     0.85,
+     1.5,
+     0.14
+    ],
+    [
+     0.5,
+     2.0,
+     1.5,
+     0.95,
+     0.5,
+     0.75,
+     0.85,
+     1.5,
+     0.28
+    ],
+    [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     0.5,
+     1.0,
+     1.0,
+     1.0,
+     0.42
+    ],
+    [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     0.5,
+     1.0,
+     1.0,
+     1.0,
+     0.56
+    ],
+    [
+     1.25,
+     0.5,
+     1.0,
+     1.1,
+     0.5,
+     1.0,
+     1.15,
+     0.85,
+     0.7
+    ]
+   ]
+  }
+ },
+ "campaign_ai_cover": {
+  "function": "FUN_08abb59c (cover and peek state)",
+  "aggression": "0.5 to 1.0 per character; extra time behind cover = (1 - aggression) x 2.0 s; advance distance factor = (1 - aggression) x 0.5 + aggression x 1.2; above 0.8 the AI picks the bolder stance options",
+  "strafing": "no strafing routine was found; the campaign AI moves between cover points of the nav data"
+ },
+ "objectives": {
+  "bomb_object": "host owned, 20 bytes: f32 x, y, z; u16 holder object id; u16 planter or defuser object id; u8 state",
+  "bomb_request": "'Bomb' app message to the host, 16 bytes: f32 x, y, z; u16 asking soldier object id; u8 requested state",
+  "bomb_states": {
+   "0": "reset (Target mode)",
+   "1": "on the ground / drop",
+   "2": "carried / pick up",
+   "3": "planted",
+   "4": "defused",
+   "5": "exploded or target destroyed",
+   "6": "position update while on the ground"
+  },
+  "bomb_rules": {
+   "1": "needs carried and sender is holder",
+   "2": "needs on the ground",
+   "3": "needs carried and sender is holder",
+   "4": "needs planted",
+   "5": "host sets it when planted and the fuse ends"
+  },
+  "bomb_item_id": 154,
+  "fuse_seconds_default": 30,
+  "plant_point": "MPBOMB action, range 15, elevation 15 units",
+  "flag_message": "'MPFlag', 16 bytes: f32 x, y, z; u16 soldier object id; u8 state; u8 flag index",
+  "control_point_message": "'Control Point', 4 bytes: u16 point index, u8 team; host sets owner = 2 - team",
+  "not_traced": "round end and scoring (rule scripts)",
+  "plant_seconds": 5.0,
+  "defuse_seconds": 5.0,
+  "ranges": {
+   "item_pickup": 15,
+   "action": 25,
+   "bomb_defuse_sideways": 25,
+   "bomb_defuse_vertical": 25,
+   "plant_point": 15
+  },
+  "flag_states": {
+   "1": "back at its base",
+   "2": "pick up (then carried, 3)",
+   "4": "drop at position (then on the ground, 5)",
+   "6": "captured"
+  }
+ },
+ "game_settings": {
+  "names_by_index": [
+   "MissionNumber",
+   "Respawn",
+   "MaxRounds",
+   "RealisticMode",
+   "RoundTime",
+   "TimeOfDay",
+   "Weather",
+   "SniperRifles",
+   "Pistols",
+   "Shotguns",
+   "SubmachineGuns",
+   "AssaultRifles",
+   "RangedExplosives",
+   "Grenades",
+   "MachineGuns",
+   "Mines",
+   "FriendlyFire",
+   "RespawnKillLimit",
+   "RespawnTimeLimit",
+   "ScoreType",
+   "MaxPlayers"
+  ],
+  "slot_record": "12 bytes per map slot at +0x1B4 of the lobby game record, current slot byte at +0x1B1",
+  "fields": {
+   "mission_number": "byte 0",
+   "max_rounds": "word 0 bits 8-11",
+   "round_time_minutes": "word 1 bits 0-4",
+   "respawn_style": "word 1 bits 7-8",
+   "friendly_fire": "word 1 bit 16 (likely)",
+   "weapon_classes": "word 1 bits 9-15 and 17-19 (likely)"
+  },
+  "defaults": {
+   "max_rounds": 11,
+   "round_time_minutes": 6,
+   "respawn": 0,
+   "friendly_fire": 0
+  }
+ },
+ "message": {
+  "layout": "app 9 'Message', 6 bytes: s16 sender object id, s16 target (-1 all, -2 / -3 one team, else a soldier object id), s16 line id",
+  "lines": "voice-lines.json (optional, user-extracted locally from disc)",
+  "custom_taunt_ids": [
+   65,
+   66,
+   67,
+   68,
+   69
+  ]
+ },
+ "grenades_and_placed": {
+  "object": "GrenadeState, 0x24 bytes: f32 pos x, y, z; f32 vel x, y, z; u16 thrower object id at +0x18; u8 state at +0x1A",
+  "type_rule": "no type in the object; the receiver builds the projectile from the thrower's held item, so the thrower's field 8 must be the grenade's item id when the object is created",
+  "fuse_seconds": {
+   "M67": 2.5,
+   "MARK141": 2.0,
+   "AN_M8": 5.0,
+   "TEAR_GAS": 4.0,
+   "STINGER": 2.5,
+   "HE": 5.0,
+   "C4": 8.5,
+   "SATCHEL": 8.5,
+   "CLAYMORE": null,
+   "PMN": null
+  },
+  "effect_by_item_id": {
+   "122": "effect 3, 2.0 s",
+   "123": "effect 0 (flash)",
+   "125": "effect 1 (gas)",
+   "129": "effect 8",
+   "173": "effect 8",
+   "174": "effect 9, 20 s",
+   "other explosives": "effect 4 (blast stun)"
+  },
+  "durations": "flash, gas, Stinger, pepper and blast stun lengths are dynamics.rdr keys the shipped file does not set; not found",
+  "not_traced": "claymore and PMN trigger, C4 detonator, blast damage path to a remote victim"
+ },
+ "app_message_ids_if_registration_order": {
+  "22": "Team Switch",
+  "23": "All Switch",
+  "24": "Bomb",
+  "25": "MPFlag",
+  "26": "Alert",
+  "27": "Game Signal",
+  "28": "Control Point",
+  "29": "Support Effect",
+  "30": "Freeze Tag",
+  "31": "Player Revive",
+  "32": "Request Revive"
+ },
+ "revive": {
+  "player_revive": "4 bytes: u16 reviver object id, u16 revived object id; acts on the revived soldier's owner when dead, round phase 3, rule flag on",
+  "request_revive": "u16 soldier object id"
+ }
+}

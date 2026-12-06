@@ -1,0 +1,4 @@
+scratch/
+tools/pydeps/
+__pycache__/
+*.pyc

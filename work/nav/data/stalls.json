@@ -1,0 +1,8 @@
+{"format": 1,
+ "note": "Closed boxes a body cannot walk into: per map, boxes (x, y, z ranges in game units) whose walkable nav cells are taken out at load. Read by work/bots/net/runner/stalls.py (switch closed_stalls, FTB236).",
+ "maps": {
+  "morocco-market": {"boxes": [{"name": "the SEAL tent: the covered stall over the crates (the Mercenaries' plant target, nav point seal_tent)", "x": [668, 729], "y": [40, 52], "z": [1371, 1397]}, {"name": "the Mercenary tent: the closed box over the crates (the SEALs' plant target, nav point terrorist_tent)", "x": [1206, 1276], "y": [26, 38], "z": [112, 141]}]},
+  "fort": {"boxes": [{"name": "the crate stack at the SEAL tent, closed on every side (its inside joined only through its east wall; FTB239)", "x": [1401, 1411], "y": [-20, -9], "z": [2055, 2071]}]},
+  "morocco-rockslide": {"boxes": [{"name": "a cell on a rock lip, stored at the rock's height (13) over a floor at 7 (sweep cards on b2984f9: bots wedged 56 and 119 s, FTB238)", "x": [824, 834], "y": [10, 16], "z": [884, 894]}]}
+ }
+}

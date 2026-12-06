@@ -1,0 +1,18 @@
+{
+ "note": "player report, 2026-11-18: 6 PC games of 2026-11-16 (raw); bots: 16 B3 rig runs 1be64c8/384aefc",
+ "passes": 1,
+ "player": {
+  "hold_share": 0.418,
+  "open_range_m": 20.9,
+  "prone_fight_share": 0.135,
+  "fights": 96,
+  "alive_min": 52.0
+ },
+ "bots": {
+  "hold_share": 0.142,
+  "open_range_m": 25.8,
+  "prone_fight_share": 0.049,
+  "fights": 1565,
+  "alive_min": 713.3
+ }
+}

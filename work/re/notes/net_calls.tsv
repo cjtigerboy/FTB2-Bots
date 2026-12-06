@@ -1,0 +1,203 @@
+lib	api	callsite	caller_func	caller_entry	args(a0..a7 const or ?)
+sceNetAdhocMatching	sceNetAdhocMatchingInit	_elfSectionHeaders::000000fc	-	-		(DATA)
+sceNetAdhocMatching	sceNetAdhocMatchingInit	08add7f4	FUN_08add734	08add734	0x20000	
+sceNetAdhocMatching	sceNetAdhocMatchingTerm	08add490	FUN_08add448	08add448		
+sceUtility	sceUtilityInstallInitStart	_elfSectionHeaders::0000023c	-	-		(DATA)
+sceUtility	sceUtilityInstallInitStart	08c558ec	FUN_08c557f4	08c557f4	0x8D5E918	
+sceUtility	sceUtilityLoadNetModule	08adc628	FUN_08adc614	08adc614	0x1	
+sceUtility	sceUtilityLoadNetModule	08adc64c	FUN_08adc614	08adc614	0x2	
+sceUtility	sceUtilityLoadNetModule	089c9980	FUN_089c9978	089c9978	0x1	
+sceUtility	sceUtilityLoadNetModule	089c99b8	FUN_089c99b0	089c99b0	0x2	
+sceUtility	sceUtilityLoadNetModule	089c99f0	FUN_089c99e8	089c99e8	0x3	
+sceUtility	sceUtilityMsgDialogInitStart	08addce0	FUN_08addc64	08addc64	0x8CF2AD8	
+sceUtility	sceUtilityGetSystemParamString	089c9cb4	FUN_089c9bd0	089c9bd0	0x1, 0x8CC3D83, 0x40	
+sceUtility	sceUtilityNetconfInitStart	089c9fa0	FUN_089c9ec0	089c9ec0	0x8CC3DC4	
+sceUtility	sceUtilityNetconfInitStart	08addb38	FUN_08adda64	08adda64	0x8CF2A8C	
+sceUtility	sceUtilitySavedataInitStart	08861118	FUN_088610e8	088610e8	0x8CE5618	
+sceUtility	sceUtilityInstallShutdownStart	0885ee18	FUN_0885ee00	0885ee00		
+sceUtility	sceUtilityInstallShutdownStart	08c55a2c	FUN_08c557f4	08c557f4		
+sceUtility	sceUtilityNetconfGetStatus	089ca0c8	FUN_089ca0ac	089ca0ac		
+sceUtility	sceUtilityNetconfGetStatus	08addb70	FUN_08addb64	08addb64		
+sceUtility	sceUtilityNetconfGetStatus	0885ed5c	FUN_0885ed50	0885ed50		
+sceUtility	sceUtilityNetconfGetStatus	0885ed8c	FUN_0885ed50	0885ed50		
+sceUtility	sceUtilityNetconfGetStatus	0885efd4	FUN_0885efbc	0885efbc		
+sceUtility	sceUtilityNetconfGetStatus	08addbdc	FUN_08addbd0	08addbd0		
+sceUtility	sceUtilityUnloadNetModule	08adc688	FUN_08adc680	08adc680	0x2	
+sceUtility	sceUtilityUnloadNetModule	08adc690	FUN_08adc680	08adc680	0x1	
+sceUtility	sceUtilityUnloadNetModule	089c9a28	FUN_089c9a20	089c9a20	0x1	
+sceUtility	sceUtilityUnloadNetModule	089c9a60	FUN_089c9a58	089c9a58	0x2	
+sceUtility	sceUtilityUnloadNetModule	089c9a98	FUN_089c9a90	089c9a90	0x3	
+sceUtility	sceUtilityMsgDialogShutdownStart	08addd88	FUN_08addd48	08addd48		
+sceUtility	sceUtilityGameSharingUpdate	08adde54	FUN_08adde08	08adde08	0x1	
+sceUtility	sceUtilitySavedataGetStatus	08863b44	FUN_08863aec	08863aec		
+sceUtility	sceUtilitySavedataGetStatus	08861b40	FUN_08861b20	08861b20		
+sceUtility	sceUtilitySavedataGetStatus	0885efc4	FUN_0885efbc	0885efbc		
+sceUtility	sceUtilityNetconfUpdate	089ca180	FUN_089ca0ac	089ca0ac	0x2	
+sceUtility	sceUtilityNetconfUpdate	08addb90	FUN_08addb64	08addb64	0x1	
+sceUtility	sceUtilityGameSharingGetStatus	0885eda8	FUN_0885ed50	0885ed50		
+sceUtility	sceUtilityGameSharingGetStatus	0885edd4	FUN_0885ed50	0885ed50		
+sceUtility	sceUtilityGameSharingGetStatus	0885efe4	FUN_0885efbc	0885efbc		
+sceUtility	sceUtilityGameSharingGetStatus	08adde14	FUN_08adde08	08adde08		
+sceUtility	sceUtilityMsgDialogUpdate	08addd28	FUN_08addd08	08addd08	0x1	
+sceUtility	sceUtilitySavedataShutdownStart	08861b74	FUN_08861b20	08861b20		
+sceUtility	sceUtilityMsgDialogGetStatus	08addd14	FUN_08addd08	08addd08		
+sceUtility	sceUtilityMsgDialogGetStatus	08addd54	FUN_08addd48	08addd48		
+sceUtility	sceUtilityInstallUpdate	08c55a1c	FUN_08c557f4	08c557f4	0x1	
+sceUtility	sceUtilityGetSystemParamInt	0896f194	FUN_0896f134	0896f134	0x9, 0x8CB4FB8	
+sceUtility	sceUtilityGetSystemParamInt	08860fb0	FUN_08860f68	08860f68	0x9, 0x8CB4FB8	
+sceUtility	sceUtilityGetSystemParamInt	08860fec	FUN_08860f68	08860f68	0x8, 0x8CB4FB8	
+sceUtility	sceUtilityGetSystemParamInt	08922118	FUN_08922070	08922070	0x8, 0x8CB4FB8	
+sceUtility	sceUtilityGetSystemParamInt	08949888	FUN_08949860	08949860	0x3, 0x8CB4FB8	
+sceUtility	sceUtilityGetSystemParamInt	089c9f34	FUN_089c9ec0	089c9ec0	0x8, 0x8CB4FB8	
+sceUtility	sceUtilityGetSystemParamInt	089c9f48	FUN_089c9ec0	089c9ec0	0x9, 0x8CB4FB8	
+sceUtility	sceUtilityGetSystemParamInt	08addac4	FUN_08adda64	08adda64	0x9, 0x8CB4FB8	
+sceUtility	sceUtilityGetSystemParamInt	08addedc	FUN_08adde98	08adde98	0x9, 0x8CB4FB8	
+sceUtility	sceUtilityGetSystemParamInt	08addf18	FUN_08adde98	08adde98	0x8, 0x8CB4FB8	
+sceUtility	sceUtilityGetSystemParamInt	08c55874	FUN_08c557f4	08c557f4	0x8, 0x8CB4FB8	
+sceUtility	sceUtilityGetSystemParamInt	08c55888	FUN_08c557f4	08c557f4	0x9, 0x8CB4FB8	
+sceUtility	sceUtilityInstallGetStatus	0885ee08	FUN_0885ee00	0885ee00		
+sceUtility	sceUtilityInstallGetStatus	0885ee30	FUN_0885ee00	0885ee00		
+sceUtility	sceUtilityInstallGetStatus	0885eff4	FUN_0885efbc	0885efbc		
+sceUtility	sceUtilityInstallGetStatus	08c559dc	FUN_08c557f4	08c557f4		
+sceUtility	sceUtilityGameSharingInitStart	08addfc0	FUN_08adde98	08adde98	0x8CF2D1C	
+sceUtility	sceUtilityLoadAvModule	08913648	FUN_08913624	08913624	0x0	
+sceUtility	sceUtilityLoadAvModule	08913650	FUN_08913624	08913624	0x1	
+sceUtility	sceUtilityLoadAvModule	08913658	FUN_08913624	08913624	0x2	
+sceUtility	sceUtilityLoadAvModule	089c76f0	FUN_089c7640	089c7640	0x3	
+sceUtility	sceUtilitySavedataUpdate	08863b54	FUN_08863aec	08863aec	0x2	
+sceUtility	sceUtilitySavedataUpdate	0886222c	FUN_0886218c	0886218c	0x2	
+sceUtility	sceUtilityGameSharingShutdownStart	0885edbc	FUN_0885ed50	0885ed50		
+sceUtility	sceUtilityGameSharingShutdownStart	08adde64	FUN_08adde08	08adde08		
+sceUtility	sceUtilityUnloadAvModule	089137e4	FUN_089137dc	089137dc	0x2	
+sceUtility	sceUtilityUnloadAvModule	089137ec	FUN_089137dc	089137dc	0x1	
+sceUtility	sceUtilityUnloadAvModule	089137f4	FUN_089137dc	089137dc	0x0	
+sceUtility	sceUtilityUnloadAvModule	089c6f40	FUN_089c6e48	089c6e48	0x3	
+sceUtility	sceUtilityNetconfShutdownStart	089ca224	FUN_089ca1f0	089ca1f0		
+sceUtility	sceUtilityNetconfShutdownStart	08addc10	FUN_08addbd0	08addbd0		
+sceUtility	sceUtilityLoadUsbModule	08bfec8c	FUN_08bfec3c	08bfec3c	0x1	
+sceUtility	sceUtilityUnloadUsbModule	08bfed1c	FUN_08bfec3c	08bfec3c	0x1	
+sceUtility	sceUtilityUnloadUsbModule	08bfe900	FUN_08bfe878	08bfe878	0x1	
+sceNetResolver	sceNetResolverStartNtoA	_elfSectionHeaders::00000264	-	-		(DATA)
+sceNetResolver	sceNetResolverStartNtoA	089ca29c	FUN_089ca238	089ca238	local_2c, param_1, UNNAMED+0xFFFFFBD0, 0x4C4B40, 0x5	
+sceNetResolver	sceNetResolverStartNtoA	08b86428	FUN_08b863e4	08b863e4	UNNAMED, param_2, UNNAMED+0xFFFFFBD0, 0x4C4B40, 0x5	
+sceNetResolver	sceNetResolverCreate	089ca27c	FUN_089ca238	089ca238	UNNAMED+0xFFFFFFD4, UNNAMED+0xFFFFFBD4, 0x400	
+sceNetResolver	sceNetResolverCreate	08b86404	FUN_08b863e4	08b863e4	UNNAMED+0xFFFFFFE0, UNNAMED+0xFFFFFBE0, 0x400	
+sceNetResolver	sceNetResolverTerm	089c97c0	FUN_089c96e8	089c96e8		
+sceNetResolver	sceNetResolverDelete	089ca2a8	FUN_089ca238	089ca238	local_2c	
+sceNetResolver	sceNetResolverDelete	08b86440	FUN_08b863e4	08b863e4	UNNAMED	
+sceNetResolver	sceNetResolverInit	089c9584	FUN_089c94fc	089c94fc		
+sceNetAdhocctl	sceNetAdhocctlConnect	_elfSectionHeaders::0000028c	-	-		(DATA)
+sceNetAdhocctl	sceNetAdhocctlConnect	089c92b0	FUN_089c9178	089c9178	UNNAMED+0xFFFFFFD0	
+sceNetAdhocctl	sceNetAdhocctlConnect	08adc29c	FUN_08adc1d4	08adc1d4	UNNAMED+0xFFFFFFE0	
+sceNetAdhocctl	sceNetAdhocctlAddHandler	089c9270	FUN_089c9178	089c9178	0x89C90E0, 0x0	
+sceNetAdhocctl	sceNetAdhocctlAddHandler	08adc270	FUN_08adc1d4	08adc1d4	0x8ADD080, 0x0	
+sceNetAdhocctl	sceNetAdhocctlAddHandler	08add7cc	FUN_08add734	08add734	0x8ADD080, 0x0	
+sceNetAdhocctl	sceNetAdhocctlDisconnect	089c9448	FUN_089c9434	089c9434		
+sceNetAdhocctl	sceNetAdhocctlDisconnect	08add84c	FUN_08add83c	08add83c		
+sceNetAdhocctl	sceNetAdhocctlDelHandler	089c9468	FUN_089c9434	089c9434		
+sceNetAdhocctl	sceNetAdhocctlDelHandler	08add89c	FUN_08add880	08add880		
+sceNetAdhocctl	sceNetAdhocctlTerm	089c9494	FUN_089c9434	089c9434		
+sceNetAdhocctl	sceNetAdhocctlTerm	08add8b0	FUN_08add880	08add880		
+sceNetAdhocctl	sceNetAdhocctlGetParameter	08add698	FUN_08add61c	08add61c	0x8D54AF0	
+sceNetAdhocctl	sceNetAdhocctlInit	089c9238	FUN_089c9178	089c9178	0x8000, 0x14, UNNAMED+0xFFFFFFE0	
+sceNetAdhocctl	sceNetAdhocctlInit	08adc250	FUN_08adc1d4	08adc1d4	0x1000, 0x30, param_1+0x200	
+sceNetAdhocctl	sceNetAdhocctlInit	08add790	FUN_08add734	08add734	0x2000, 0x30, 0x8CC5D58	
+sceNetAdhocctl	sceNetAdhocctlInit	08add7a8	FUN_08add734	08add734	0x2000, 0x30, 0x8CC5D68	
+sceNetAdhoc	sceNetAdhocPtpClose	_elfSectionHeaders::000002b4	-	-		(DATA)
+sceNetAdhoc	sceNetAdhocPtpClose	08adc798	FUN_08adc6a4	08adc6a4	iVar3, 0x0	
+sceNetAdhoc	sceNetAdhocPtpClose	08adc7ac	FUN_08adc6a4	08adc6a4	iVar4, 0x0	
+sceNetAdhoc	sceNetAdhocPtpSend	08adcc14	FUN_08adcacc	08adcacc	UNNAMED, UNNAMED+0xFFFFF830, UNNAMED+0xFFFFF938, 0x0, 0x0	
+sceNetAdhoc	sceNetAdhocPtpSend	08adcc74	FUN_08adcacc	08adcacc	UNNAMED, iVar7, UNNAMED+0xFFFFF93C, 0x0, 0x0	
+sceNetAdhoc	sceNetAdhocPtpSend	08adccd0	FUN_08adcacc	08adcacc	UNNAMED, UNNAMED+0xFFFFFA9C, UNNAMED+0xFFFFFBA8, 0x0, 0x0	
+sceNetAdhoc	sceNetAdhocPtpSend	08adcda8	FUN_08adcacc	08adcacc	uVar9, iVar2, UNNAMED+0xFFFFFDBC, 0x0, 0x0	
+sceNetAdhoc	sceNetAdhocPtpSend	08adcf3c	FUN_08adcacc	08adcacc	UNNAMED, iVar2, UNNAMED+0xFFFFF93C, 0x0, 0x0	
+sceNetAdhoc	sceNetAdhocPtpSend	08add004	FUN_08adcacc	08adcacc	UNNAMED, UNNAMED+0xFFFFF830, UNNAMED+0xFFFFF938, 0x0, 0x0	
+sceNetAdhoc	sceNetAdhocPdpCreate	08add284	FUN_08add25c	08add25c	0x8CF2A84, 0x309, 0x400, 0x0	
+sceNetAdhoc	sceNetAdhocPdpCreate	08b8421c	FUN_08b84194	08b84194	puVar3, UNNAMED, 0xFFF3, 0x0	
+sceNetAdhoc	sceNetAdhocPdpDelete	08add2e0	FUN_08add2c4	08add2c4	[08cc5d50], 0x0	
+sceNetAdhoc	sceNetAdhocPdpDelete	08b842a8	-	-		
+sceNetAdhoc	sceNetAdhocPtpRecv	08adc988	FUN_08adc940	08adc940	UNNAMED, UNNAMED+0xFFFFFEE0, UNNAMED+0xFFFFFFE8, 0x0, 0x0	
+sceNetAdhoc	sceNetAdhocPtpFlush	08adc414	FUN_08adc3ec	08adc3ec	UNNAMED, 0x0, 0x0	
+sceNetAdhoc	sceNetAdhocPtpFlush	08adc788	FUN_08adc6a4	08adc6a4	iVar2, 0x0, 0x0	
+sceNetAdhoc	sceNetAdhocPtpAccept	08adc730	FUN_08adc6a4	08adc6a4	iVar1, UNNAMED+0xFFFFFFC6, UNNAMED+0xFFFFFFCC, 0x0, 0x0	
+sceNetAdhoc	sceNetAdhocTerm	089c94b8	FUN_089c9434	089c9434		
+sceNetAdhoc	sceNetAdhocTerm	08add8b8	FUN_08add880	08add880		
+sceNetAdhoc	sceNetAdhocPdpSend	08b84350	FUN_08b842bc	08b842bc	param_1, UNNAMED+0xFFFFFFD0, UNNAMED, param_4, param_5, 0x0, 0x1	
+sceNetAdhoc	sceNetAdhocGetPdpStat	08b845cc	FUN_08b8459c	08b8459c	UNNAMED+0xFFFFFFE0, 0x8CFCEFC	
+sceNetAdhoc	sceNetAdhocPdpRecv	08b844c0	FUN_08b8446c	08b8446c	param_1, param_2, UNNAMED+0xFFFFFFE0, param_4, UNNAMED+0xFFFFFFE4, 0x0, 0x1	
+sceNetAdhoc	sceNetAdhocPtpListen	08adc6f8	FUN_08adc6a4	08adc6a4	UNNAMED+0xFFFFFFC0, 0x1, 0x5A40, 0x30D40, 0x32, 0x1, 0x0	
+sceNetAdhoc	sceNetAdhocInit	089c91e4	FUN_089c9178	089c9178		
+sceNetAdhoc	sceNetAdhocInit	08adc23c	FUN_08adc1d4	08adc1d4		
+sceNetAdhoc	sceNetAdhocInit	08add764	FUN_08add734	08add734		
+sceNetApctl	sceNetApctlDisconnect	_elfSectionHeaders::000002dc	-	-		(DATA)
+sceNetApctl	sceNetApctlDisconnect	089c9704	FUN_089c96e8	089c96e8		
+sceNetApctl	sceNetApctlGetInfo	089c9844	FUN_089c9830	089c9830	0x2, UNNAMED+0xFFFFFF50	
+sceNetApctl	sceNetApctlGetInfo	089c9864	FUN_089c9830	089c9830	0x3, UNNAMED+0xFFFFFF50	
+sceNetApctl	sceNetApctlGetInfo	089c9884	FUN_089c9830	089c9830	0x6, UNNAMED+0xFFFFFF50	
+sceNetApctl	sceNetApctlGetInfo	089c9894	FUN_089c9830	089c9830	0x8, UNNAMED+0xFFFFFF50	
+sceNetApctl	sceNetApctlGetInfo	089c98a4	FUN_089c9830	089c9830	0xB, UNNAMED+0xFFFFFF50	
+sceNetApctl	sceNetApctlGetInfo	089c98b4	FUN_089c9830	089c9830	0xC, UNNAMED+0xFFFFFF50	
+sceNetApctl	sceNetApctlGetInfo	089c98c4	FUN_089c9830	089c9830	0xA, UNNAMED+0xFFFFFF50	
+sceNetApctl	sceNetApctlGetInfo	089c98d4	FUN_089c9830	089c9830	0x9, UNNAMED+0xFFFFFF50	
+sceNetApctl	sceNetApctlGetInfo	08b864c4	FUN_08b864b0	08b864b0	0x8, UNNAMED+0xFFFFFF70	
+sceNetApctl	sceNetApctlGetInfo	08b86714	FUN_08b86668	08b86668	uVar1, UNNAMED+0xFFFFFF50	
+sceNetApctl	sceNetApctlGetInfo	08b86478	FUN_08b86464	08b86464	0x8, UNNAMED+0xFFFFFF70	
+sceNetApctl	sceNetApctlDelHandler	089c9770	FUN_089c96e8	089c96e8		
+sceNetApctl	sceNetApctlGetState	089c9724	FUN_089c96e8	089c96e8	UNNAMED+0xFFFFFFE0	
+sceNetApctl	sceNetApctlAddHandler	089c95d0	FUN_089c94fc	089c94fc	0x89C9170, 0x0	
+sceNetApctl	sceNetApctlTerm	089c979c	FUN_089c96e8	089c96e8		
+sceNetApctl	sceNetApctlInit	089c95a8	FUN_089c94fc	089c94fc	0x8000, 0x30	
+sceNetInet	sceNetInetInit	_elfSectionHeaders::00000304	-	-		(DATA)
+sceNetInet	sceNetInetInit	089c9568	FUN_089c94fc	089c94fc		
+sceNetInet	sceNetInetTerm	089c97e4	FUN_089c96e8	089c96e8		
+sceNetInet	sceNetInetSendto	08b85ec0	FUN_08b85e2c	08b85e2c	param_1, UNNAMED+0xFFFFFFD0, 0x20, 0x0, UNNAMED+0xFFFFFFC0, 0x10	
+sceNetInet	sceNetInetSendto	08b85d28	FUN_08b85cc4	08b85cc4		
+sceNetInet	sceNetInetGetsockname	08b858bc	FUN_08b8582c	08b8582c	param_1, UNNAMED+0xFFFFFFD0, UNNAMED+0xFFFFFFE0	
+sceNetInet	sceNetInetBind	08b857f4	FUN_08b857a4	08b857a4	param_1, UNNAMED+0xFFFFFFE0, 0x10	
+sceNetInet	sceNetInetBind	08b8587c	FUN_08b8582c	08b8582c	param_1, UNNAMED+0xFFFFFFC0, 0x10	
+sceNetInet	sceNetInetInetAton	08b86728	FUN_08b86668	08b86668	UNNAMED+0xFFFFFF50, UNNAMED+0xFFFFFFD0	
+sceNetInet	sceNetInetSetsockopt	08b85758	FUN_08b85738	08b85738	param_1, 0xFFFF, 0x20, UNNAMED+0xFFFFFFE0, 0x4	
+sceNetInet	sceNetInetSetsockopt	08b862c8	FUN_08b862ac	08b862ac	param_1, 0xFFFF, 0x1009, UNNAMED+0xFFFFFFE0, 0x4	
+sceNetInet	sceNetInetConnect	08b85950	FUN_08b85900	08b85900	param_1, UNNAMED+0xFFFFFFE0, 0x10	
+sceNetInet	sceNetInetGetsockopt	08b8632c	FUN_08b862f8	08b862f8	param_1, 0xFFFF, 0x1008, UNNAMED+0xFFFFFFE0, UNNAMED	
+sceNetInet	sceNetInetGetsockopt	08b86604	FUN_08b864fc	08b864fc	param_1, 0xFFFF, 0x1007, UNNAMED+0xFFFFFFD0, UNNAMED	
+sceNetInet	sceNetInetSelect	08b865bc	FUN_08b864fc	08b864fc	param_1+0x1, UNNAMED+0xFFFFFFA0, UNNAMED+0xFFFFFF80, 0x0, UNNAMED+0xFFFFFFC0	
+sceNetInet	sceNetInetSendmsg	08b86800	FUN_08b8675c	08b8675c	param_1, UNNAMED+0xFFFFFF80, 0x0	
+sceNetInet	sceNetInetSend	08b85b74	FUN_08b85b2c	08b85b2c		
+sceNetInet	sceNetInetSocket	08b859c0	FUN_08b859a8	08b859a8	0x2, 0x1, 0x0	
+sceNetInet	sceNetInetSocket	08b85bb8	FUN_08b85ba0	08b85ba0	0x2, 0x2, 0x0	
+sceNetInet	sceNetInetSocket	08b85dec	FUN_08b85dc8	08b85dc8	0x2, 0x3, 0x1	
+sceNetInet	sceNetInetClose	08b8627c	FUN_08b86274	08b86274		
+sceNetInet	sceNetInetInetAddr	08b8648c	FUN_08b86464	08b86464	UNNAMED+0xFFFFFF70	
+sceNetInet	sceNetInetRecvfrom	08b85f58	FUN_08b85f08	08b85f08	param_1, UNNAMED+0xFFFFF7E0, 0x800, 0x0, UNNAMED+0xFFFFF7B0, UNNAMED+0xFFFFFFE0	
+sceNetInet	sceNetInetRecvfrom	08b86368	FUN_08b862f8	08b862f8	param_1, UNNAMED+0xFFFFF7E0, 0x800, 0x2, 0x0, 0x0	
+sceNetInet	sceNetInetRecvfrom	08b85c78	FUN_08b85bf8	08b85bf8		
+sceNetInet	sceNetInetRecv	08b85b00	FUN_08b85ab8	08b85ab8		
+sceNetInet	sceNetInetRecv	08b863d4	FUN_08b862f8	08b862f8	param_1, UNNAMED+0xFFFFF7E0, 0x800, 0x2	
+sceNetInet	sceNetInetListen	08b85a08	FUN_08b85a00	08b85a00		
+sceNetInet	sceNetInetAccept	08b85a5c	FUN_08b85a38	08b85a38	param_1, UNNAMED+0xFFFFFFD0, UNNAMED+0xFFFFFFE0	
+sceNetInet	sceNetInetGetErrno	08b86074	FUN_08b8606c	08b8606c		
+sceNet	sceNetGetLocalEtherAddr	_elfSectionHeaders::0000032c	-	-		(DATA)
+sceNet	sceNetGetLocalEtherAddr	089c92d4	FUN_089c9178	089c9178	UNNAMED+0xFFFFFFD8	
+sceNet	sceNetGetLocalEtherAddr	08adc6c8	FUN_08adc6a4	08adc6a4	UNNAMED+0xFFFFFFC0	
+sceNet	sceNetGetLocalEtherAddr	08add270	FUN_08add25c	08add25c	0x8CF2A84	
+sceNet	sceNetGetLocalEtherAddr	08add690	FUN_08add61c	08add61c	0x8D54B84	
+sceNet	sceNetGetLocalEtherAddr	08b84140	FUN_08b8411c	08b8411c	0x8CFCF54	
+sceNet	sceNetTerm	089c94d4	FUN_089c9434	089c9434		
+sceNet	sceNetTerm	089c9800	FUN_089c96e8	089c96e8		
+sceNet	sceNetTerm	08add8c0	FUN_08add880	08add880		
+sceNet	sceNetInit	089c91c4	FUN_089c9178	089c9178	0x80000, 0x13, 0x1000, 0x13, 0x1000	
+sceNet	sceNetInit	089c9548	FUN_089c94fc	089c94fc	0x80000, 0x13, 0x1000, 0x13, 0x1000	
+sceNet	sceNetInit	08adc22c	FUN_08adc1d4	08adc1d4	0x80000, 0x28, 0x0, 0x28, 0x0	
+sceNet	sceNetInit	08add754	FUN_08add734	08add734	0x80000, 0x20, 0x1000, 0x20, 0x1000	
+sceNet	sceNetEtherNtostr	089c92ec	FUN_089c9178	089c9178	UNNAMED+0xFFFFFFD8, 0x8CC3D71	
+sceNet	sceNetEtherNtostr	08adc714	FUN_08adc6a4	08adc6a4	UNNAMED+0xFFFFFFC0, UNNAMED+0xFFFFFFD0	
+sceNet	sceNetEtherNtostr	08adc74c	FUN_08adc6a4	08adc6a4	UNNAMED+0xFFFFFFC6, 0x8D54CC8	
+sceNet	sceNetEtherNtostr	08b84098	FUN_08b84074	08b84074	UNNAMED+0xFFFFFFE0, param_1	
+sceWlanDrv	sceWlanGetEtherAddr	_elfSectionHeaders::00000354	-	-		(DATA)
+sceWlanDrv	sceWlanGetEtherAddr	089ca484	FUN_089ca468	089ca468	UNNAMED+0xFFFFFFE0	
+sceWlanDrv	sceWlanGetSwitchState	089ca3dc	FUN_089ca3d4	089ca3d4		
+sceWlanDrv	sceWlanGetSwitchState	089c9cd4	FUN_089c9bd0	089c9bd0		
+sceWlanDrv	sceWlanGetSwitchState	089c9188	FUN_089c9178	089c9178		
+sceWlanDrv	sceWlanGetSwitchState	089c950c	FUN_089c94fc	089c94fc		
+sceWlanDrv	sceWlanGetSwitchState	089c9e4c	FUN_089c9db4	089c9db4		

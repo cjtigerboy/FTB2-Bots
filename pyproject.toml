@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ftb2-bots"
+version = "3.28.0"
+description = "Offline network-player bots for SOCOM: U.S. Navy SEALs Fireteam Bravo 2 (PSP) on PPSSPP"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Clayton Collins (@cjtigerboy)" },
+]
+keywords = ["socom", "ftb2", "psp", "ppsspp", "bots", "game-ai", "adhoc"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Games/Entertainment",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "numpy>=1.24",
+    "pillow>=10.0",
+    "websocket-client>=1.6",
+    "zstandard>=0.21",
+    "capstone>=5.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/cjtigerboy/FTB2-Bots"
+Repository = "https://github.com/cjtigerboy/FTB2-Bots"
+Issues = "https://github.com/cjtigerboy/FTB2-Bots/issues"

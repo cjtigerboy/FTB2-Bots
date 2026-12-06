@@ -1,0 +1,44 @@
+{"format": 1,
+ "note": "Hand-made links: ways a player has that the nav's cells cannot carry. \"from\" and \"to\" name two cells by position; \"kind\" window with \"top\" the sill's height; \"closed\" lists the grid steps the link replaces, as pairs of cell positions. An entry may name its own switch (\"switch\") and the place the body crosses at (\"through\": x, z on the wall's line; FTB232). Read by work/bots/net/runner/links.py (switch link_climbs, FTB230).",
+ "maps": {
+  "poland-winter": {
+   "links": [
+    {"name": "the house, the second-story window on the SEAL side: from the sloped roof into the room",
+     "source": "player report, 2026-11-16: players climb onto the sloped roof on the SEAL side and get in by the second-story window. Opening in the collision mesh: x 1176 to 1190, sill 93, lintel 117, wall z 1053 to 1057",
+     "from": [1184.4, 83.4, 1061.6], "to": [1184.4, 86.0, 1041.6], "kind": "window", "top": 93.0,
+     "closed": [[1174.4, 83.4, 1061.6, 1174.4, 88.1, 1051.6], [1174.4, 83.4, 1061.6, 1184.4, 89.0, 1051.6],
+                [1184.4, 83.4, 1061.6, 1174.4, 88.1, 1051.6], [1184.4, 83.4, 1061.6, 1184.4, 89.0, 1051.6]]}
+   ]
+  },
+  "poppy-field": {
+   "links": [
+    {"name": "the building by the SEAL side, the south window of its east wall, from the south half of the opening",
+     "source": "collision mesh and the game's climb cells; cloud run 2026-11-17: a bot stood in the wall at (-39, 464) for 232 s. Wall x -40 to -38, opening z 468 to 480, sill -7.1 (1.1 m over the ground), lintel 7.8",
+     "switch": "sill_windows", "from": [-43.3, -14.5, 468.9], "to": [-33.3, -18.2, 468.9], "kind": "window", "top": -7.1, "through": [-39.0, 474.0],
+     "closed": [[-43.3, -14.5, 468.9, -33.3, -18.2, 458.9], [-43.3, -14.5, 468.9, -33.3, -18.2, 468.9],
+                [-43.3, -14.5, 468.9, -33.3, -18.2, 478.9], [-43.3, -14.5, 478.9, -33.3, -18.2, 468.9],
+                [-43.3, -14.5, 478.9, -33.3, -18.2, 478.9], [-43.3, -14.5, 478.9, -33.3, -18.2, 488.9]]},
+    {"name": "the same window, from the north half of the opening",
+     "source": "collision mesh and the game's climb cells; cloud run 2026-11-17: a bot stood in the wall at (-39, 464) for 232 s. Wall x -40 to -38, opening z 468 to 480, sill -7.1, lintel 7.8",
+     "switch": "sill_windows", "from": [-43.3, -14.5, 478.9], "to": [-33.3, -18.2, 478.9], "kind": "window", "top": -7.1, "through": [-39.0, 474.0],
+     "closed": [[-43.3, -14.5, 468.9, -33.3, -18.2, 458.9], [-43.3, -14.5, 468.9, -33.3, -18.2, 468.9],
+                [-43.3, -14.5, 468.9, -33.3, -18.2, 478.9], [-43.3, -14.5, 478.9, -33.3, -18.2, 468.9],
+                [-43.3, -14.5, 478.9, -33.3, -18.2, 478.9], [-43.3, -14.5, 478.9, -33.3, -18.2, 488.9]]},
+    {"name": "the building by the SEAL side, the north window of its east wall",
+     "source": "collision mesh and the game's climb cells; cloud run 2026-11-17: a bot stood in the wall at (-39, 464) for 232 s. Wall x -40 to -38, opening z 551 to 564, sill -7.2, lintel 7.8",
+     "switch": "sill_windows", "from": [-43.3, -12.6, 558.9], "to": [-33.3, -18.2, 558.9], "kind": "window", "top": -7.2, "through": [-39.0, 557.4],
+     "closed": [[-43.3, -14.5, 548.9, -33.3, -18.2, 538.9], [-43.3, -14.5, 548.9, -33.3, -18.2, 548.9],
+                [-43.3, -14.5, 548.9, -33.3, -18.2, 558.9], [-43.3, -12.6, 558.9, -33.3, -18.2, 548.9],
+                [-43.3, -12.6, 558.9, -33.3, -18.2, 558.9], [-43.3, -12.6, 558.9, -33.3, -18.2, 568.9]]},
+    {"name": "the building by the SEAL side, the window of its north wall",
+     "source": "collision mesh and the game's climb cells; cloud run 2026-11-17: a bot stood in the wall at (-39, 464) for 232 s. Wall z 581.7 to 583.7, opening x -79 to -64, sill -7.1, lintel 7.8",
+     "switch": "sill_windows", "from": [-73.3, -12.6, 578.9], "to": [-73.3, -18.2, 588.9], "kind": "window", "top": -7.1, "through": [-71.9, 582.7],
+     "closed": [[-83.3, -14.8, 578.9, -93.3, -18.2, 588.9], [-83.3, -14.8, 578.9, -83.3, -18.2, 588.9],
+                [-83.3, -14.8, 578.9, -73.3, -18.2, 588.9], [-73.3, -12.6, 578.9, -83.3, -18.2, 588.9],
+                [-73.3, -12.6, 578.9, -73.3, -18.2, 588.9], [-73.3, -12.6, 578.9, -63.3, -18.2, 588.9],
+                [-63.3, -14.8, 578.9, -73.3, -18.2, 588.9], [-63.3, -14.8, 578.9, -63.3, -18.2, 588.9],
+                [-63.3, -14.8, 578.9, -53.3, -18.2, 588.9]]}
+   ]
+  }
+ }
+}

@@ -1,0 +1,110 @@
+{
+ "border-town": {
+  "walkable": 15233,
+  "mesh_blocked": 522,
+  "pockets": 59,
+  "share": 0.038,
+  "near_sites": 2066,
+  "near_sites_bad": 195,
+  "seconds": 0.3
+ },
+ "dam": {
+  "walkable": 14110,
+  "mesh_blocked": 598,
+  "pockets": 64,
+  "share": 0.047,
+  "near_sites": 1713,
+  "near_sites_bad": 144,
+  "seconds": 0.3
+ },
+ "fort": {
+  "walkable": 14928,
+  "mesh_blocked": 277,
+  "pockets": 29,
+  "share": 0.02,
+  "near_sites": 2690,
+  "near_sites_bad": 107,
+  "seconds": 0.3
+ },
+ "heroin-complex": {
+  "walkable": 26434,
+  "mesh_blocked": 1400,
+  "pockets": 26,
+  "share": 0.054,
+  "near_sites": 2927,
+  "near_sites_bad": 176,
+  "seconds": 0.5
+ },
+ "chile-neighborhood": {
+  "walkable": 11671,
+  "mesh_blocked": 378,
+  "pockets": 26,
+  "share": 0.035,
+  "near_sites": 2773,
+  "near_sites_bad": 103,
+  "seconds": 0.2
+ },
+ "morocco-market": {
+  "walkable": 4615,
+  "mesh_blocked": 362,
+  "pockets": 15,
+  "share": 0.082,
+  "near_sites": 1793,
+  "near_sites_bad": 178,
+  "seconds": 0.1
+ },
+ "morocco-rockslide": {
+  "walkable": 12062,
+  "mesh_blocked": 883,
+  "pockets": 39,
+  "share": 0.076,
+  "near_sites": 2952,
+  "near_sites_bad": 144,
+  "seconds": 0.2
+ },
+ "poland-winter": {
+  "walkable": 21827,
+  "mesh_blocked": 1186,
+  "pockets": 83,
+  "share": 0.058,
+  "near_sites": 3644,
+  "near_sites_bad": 465,
+  "seconds": 0.3
+ },
+ "poppy-field": {
+  "walkable": 7975,
+  "mesh_blocked": 335,
+  "pockets": 21,
+  "share": 0.045,
+  "near_sites": 2437,
+  "near_sites_bad": 146,
+  "seconds": 0.2
+ },
+ "soviet-base": {
+  "walkable": 18122,
+  "mesh_blocked": 473,
+  "pockets": 22,
+  "share": 0.027,
+  "near_sites": 3071,
+  "near_sites_bad": 121,
+  "seconds": 0.3
+ },
+ "villa": {
+  "walkable": 11754,
+  "mesh_blocked": 493,
+  "pockets": 40,
+  "share": 0.045,
+  "near_sites": 3865,
+  "near_sites_bad": 135,
+  "seconds": 0.3
+ },
+ "water-rig": {
+  "walkable": 18768,
+  "mesh_blocked": 906,
+  "pockets": 35,
+  "share": 0.05,
+  "near_sites": 2717,
+  "near_sites_bad": 147,
+  "seconds": 0.4
+ }
+}

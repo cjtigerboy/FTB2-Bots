@@ -1,0 +1,85 @@
+# Disc images, archives, emulator binaries, tools, and packaged builds
+*.iso
+*.ISO
+*.cso
+*.zip
+*.7z
+*.bundle
+*.iso.part*
+PSP_GAME/
+UMD_DATA.BIN
+_dl/
+work/tools/
+work/iso/
+work/package/
+
+# Reverse-engineering, Ghidra projects, captures, and scratch artifacts
+work/re/ghidra/
+work/re/ghidra_proj/
+work/re/capture/
+work/re/nids/
+work/re/*.PRX
+work/re/*.prx
+work/re/scripts/iso_read.py
+work/re/scripts/rdr_flat.py
+work/sp/ghidra/
+work/sp/decomp/
+work/sp/dump/
+work/sp/data/_*
+work/nav/scratch/
+work/nav/tools/recast/rcdump
+work/nav/tools/recast/rcdump.exe
+
+# Binary and emulator artifacts
+*.bin
+*.BIN
+*.elf
+*.prx
+*.PRX
+*.pcap
+*.pcapng
+*.ppst
+*.pkl
+
+# Python and build caches
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+
+# ISO-extracted game data (regenerated locally via scripts/extract_game_data.py)
+work/nav/los/data/*.json
+work/nav/data3d/*.json
+work/nav/preview/*.png
+work/nav/los/preview/*.png
+work/nav/data/*.json
+!work/nav/data/links.json
+!work/nav/data/slides.json
+!work/nav/data/stalls.json
+work/sp/data/*.json
+!work/sp/data/combat-model.json
+work/bots/brain/data/game_catalog.json
+
+# User-supplied save encryption keys and local environment files
+.env
+.env.*
+work/save/psp_keys.json
+
+# Local developer workspace files and worktrees
+HANDOFF.md
+CLAUDE.md
+AGENTS.md
+.agent/
+.agents/
+docs/team-board.md
+docs/team-chat.md
+docs/ai-review*.md
+work/agy-dev/
+work/agy-dev-out/
+work/bots-dev/
+work/bots-motion/
+work/cloud-sync/

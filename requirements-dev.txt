@@ -1,0 +1,7 @@
+# Optional development & ISO extraction dependencies.
+# Note: The FTB2-Bots runtime itself uses 100% Python standard library (no pip packages required).
+numpy>=1.24
+pillow>=10.0
+websocket-client>=1.6
+zstandard>=0.21
+capstone>=5.0

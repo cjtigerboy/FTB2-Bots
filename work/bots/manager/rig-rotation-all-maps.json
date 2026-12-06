@@ -1,0 +1,14 @@
+{"rooms": [
+ {"name": "Silent Canyon Demolition, short rounds", "maps": [{"map": 0, "rounds": -4, "minutes": -3}]},
+ {"name": "Bad Habit Demolition, short rounds", "maps": [{"map": 1, "rounds": -4, "minutes": -3}]},
+ {"name": "Getaway Demolition, short rounds", "maps": [{"map": 2, "rounds": -4, "minutes": -3}]},
+ {"name": "Surge Demolition, short rounds", "maps": [{"map": 3, "rounds": -4, "minutes": -3}]},
+ {"name": "Tripwire Demolition, short rounds", "maps": [{"map": 4, "rounds": -4, "minutes": -3}]},
+ {"name": "Siege Demolition, short rounds", "maps": [{"map": 5, "rounds": -4, "minutes": -3}]},
+ {"name": "Frosty's Revenge Demolition, short rounds", "maps": [{"map": 6, "rounds": -4, "minutes": -3}]},
+ {"name": "Cutoff Demolition, short rounds", "maps": [{"map": 7, "rounds": -4, "minutes": -3}]},
+ {"name": "Market Day Demolition, short rounds", "maps": [{"map": 8, "rounds": -4, "minutes": -3}]},
+ {"name": "Rockslide Demolition, short rounds", "maps": [{"map": 9, "rounds": -4, "minutes": -3}]},
+ {"name": "Rift Demolition, short rounds", "maps": [{"map": 10, "rounds": -4, "minutes": -3}]},
+ {"name": "Thin Ice Demolition, short rounds", "maps": [{"map": 11, "rounds": -4, "minutes": -3}]}
+]}

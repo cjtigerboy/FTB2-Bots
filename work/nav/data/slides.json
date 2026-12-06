@@ -1,0 +1,10 @@
+{"format": 1,
+ "note": "Ground a soldier comes down and cannot go up. \"down\": nav nodes on a slope steeper than the game's 40 degree walk limit; no path steps into one from a lower cell. \"cells\": marked climb ledges that are drops in a match, as pairs of nav node and the collision mesh's ground height. Read by work/bots/net/runner/slides.py (switch slide_ledges).",
+ "maps": {
+  "morocco-rockslide": {
+   "where": "the slope under the rock arch, x 1284 to 1330, z 804 to 854: from the platform at 11 down to -27 toward the Mercenary side, 41 to 64 degrees",
+   "source": "player report, 2026-11-16: SEALs walk up the rock walkway, climb the little wall into the arch and slide down; it cannot be climbed from the Mercenary side",
+   "down": [19319, 19495, 19670, 19671, 19672, 19673, 19846, 19847, 19848, 20021, 20022, 20023, 20024]
+  }
+ }
+}

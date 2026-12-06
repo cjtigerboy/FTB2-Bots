@@ -1,0 +1,71 @@
+{
+ "format": 1,
+ "note": "Invisible collision boxes that stop bodies but not bullets or eyes. \"box\" is x0, x1, y0, y1, z0, z1 in game units; the collision triangles of surface type 08 that lie wholly inside it are left out of sight tests (LosMesh.sight), never out of body tests. Read by work/nav/los/losmesh.py for the runner (switch open_stalls, FTB217). Candidates are listed by tools/find_wraps.py; a box goes in here only with a report from play.",
+ "maps": {
+  "morocco-market": {
+   "source": "player report, 2026-11-16: a player shoots through the stalls in the centre of the market, between the four posts that hold each little roof; the bots could not. Each stall (counter to 0.9 m, posts, roof at 2.3 to 3 m) stands inside a plain box 9.6 m tall, 6.6 m higher than its roof",
+   "volumes": [
+    {
+     "name": "market stall 1 in the centre square",
+     "box": [727.5, 757.5, 5.0, 101.3, 715.4, 790.4]
+    },
+    {
+     "name": "market stall 2 in the centre square",
+     "box": [746.5, 786.5, 5.0, 101.3, 791.4, 801.4]
+    },
+    {
+     "name": "market stall 3 in the centre square",
+     "box": [788.5, 828.5, 5.0, 101.3, 671.4, 681.4]
+    },
+    {
+     "name": "market stall 4 in the centre square",
+     "box": [806.5, 816.5, 5.0, 101.3, 720.4, 760.4]
+    },
+    {
+     "name": "market stall 5 in the centre square",
+     "box": [816.5, 836.5, 5.0, 101.3, 723.4, 758.4]
+    },
+    {
+     "name": "market stall 6 in the centre square",
+     "box": [827.5, 863.5, 5.0, 101.3, 811.4, 832.4]
+    },
+    {
+     "name": "market stall 7 in the centre square",
+     "box": [828.5, 863.5, 5.0, 101.3, 674.4, 694.4]
+    },
+    {
+     "name": "market stall 8 in the centre square",
+     "box": [863.5, 903.5, 5.0, 101.3, 812.4, 822.4]
+    },
+    {
+     "name": "market stall 9 in the centre square",
+     "box": [864.5, 904.5, 5.0, 101.3, 644.4, 694.4]
+    },
+    {
+     "name": "market stall 10 in the centre square",
+     "box": [885.5, 905.5, 5.0, 101.3, 742.4, 777.4]
+    },
+    {
+     "name": "market stall 11 in the centre square",
+     "box": [905.5, 915.5, 5.0, 101.3, 739.4, 779.4]
+    },
+    {
+     "name": "market stall 12 in the centre square",
+     "box": [934.5, 954.5, 5.0, 101.3, 807.4, 842.4]
+    },
+    {
+     "name": "market stall 13 in the centre square",
+     "box": [934.5, 969.5, 5.0, 101.3, 701.4, 721.4]
+    },
+    {
+     "name": "market stall 14 in the centre square",
+     "box": [954.5, 994.5, 5.0, 101.3, 796.4, 816.4]
+    },
+    {
+     "name": "market stall 15 in the centre square",
+     "box": [963.5, 994.5, 5.0, 101.3, 667.4, 703.4]
+    }
+   ]
+  }
+ }
+}
